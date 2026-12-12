@@ -5,8 +5,8 @@
 AI-assisted contribution by Youssef Faouzi, under the repository MIT licence.
 Adapted from the contributor's independent issue #1151 feasibility prototype;
 no third-party data or machine model is included. All parameters and labels
-are invented. This folder is a first generator/replay step, not a predictor
-comparison or an equipment model.
+are invented. This generator/replay description is not an equipment model.
+The follow-up predictor comparison is described in [EXPERIMENT.md](EXPERIMENT.md).
 
 `generate(seed, scenario)` returns two immutable tuples, each with 120 records
 at invented 60-second intervals. `Sample` has only time, vibration velocity
@@ -50,7 +50,6 @@ it is not evidence of replay compatibility.
 
 ## Not tested yet
 
-The predictor comparison, causal-prefix and predictor-input leakage tests,
-held-out seed experiments and final claims are deliberately deferred to the
-next focused milestone. No claim about real equipment, cost or waste is made.
+See [EXPERIMENT.md](EXPERIMENT.md) for the separate predictor evaluation
+and its qualification limitations. No claim about real equipment, cost or waste is made.
 Refs #1151.
