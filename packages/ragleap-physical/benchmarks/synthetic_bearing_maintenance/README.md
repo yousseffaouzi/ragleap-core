@@ -27,9 +27,10 @@ not telemetry columns and must not become predictor features.
 
 Simulation only. No hardware, network, sleep, third-party runtime dependencies,
 protected-core edits or physical claims. Seed range is 0 to 2**32 - 1;
-serializer accepts 1–120 telemetry samples, strictly increasing integer times
+serializer accepts a sequence of 1–120 telemetry samples, strictly increasing integer times
 from 0 to 7140, vibration 0–0.1 m/s and load 0–1. These are invented benchmark
-limits, not equipment specifications. CSV is kept inside the upstream parser's
+limits, not equipment specifications. Non-sequence inputs are refused with
+ValueError before iteration. CSV is kept inside the upstream parser's
 caps. Reproducibility is asserted within the tested environment, not across
 arbitrary Python versions. Gaussian noise is invented, not calibrated.
 

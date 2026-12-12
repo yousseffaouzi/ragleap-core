@@ -86,9 +86,20 @@ and evaluator tests). Sixteen deliberate mutations detected in valid scratch
 copies. The first mutation command timed out after 14 complete pairs; the
 remaining cases ran with the same harness and all saved reports were checked.
 
+The subsequent OSC-05F Windows qualification at commit
+`7849ab22fd1d889348c12ebb5f9f5685dcf74568` used Python 3.12.10, pytest
+9.2.0 and ragleap-physical 0.0.7: 65 focused tests (including five replay
+parity tests), 30 deliberate mutations, and full package regression
+(970 passed, 160 skipped, two xfailed). Official mypy 2.4.1 found no issues
+in 21 source files. Two reports were byte-identical within that environment
+(SHA-256 `aebbe7abefe238de406d6b32bf0c9cc89a438888fddf2f877fa41ace34a39575`);
+thresholds and confusion counts matched the Linux Python 3.13.5 run. This is
+not a guarantee of reproducibility across arbitrary versions or machines.
+
 ## Not tested yet
 
-The five new real-adapter score-parity tests, full package regression on this
-new candidate and uninterrupted mutation runner on the qualified checkout
-are pending. No cross-version reproducibility claim. The final claim and
-`docs/claims.json` entry are for maintainer review after qualification.
+The subsequent serializer input guard and centralized replay test assertions
+requested after PR #1868 require checkout requalification. The synthetic
+generation and scoring algorithms are unchanged. No real-equipment results
+are claimed. The final claim and `docs/claims.json` entry are for maintainer
+review.

@@ -3,6 +3,7 @@ import pytest
 
 from bearing_log import Sample, generate, make_replay, telemetry_csv
 from predictors import scores
+from test_bearing_replay import replay_values
 from ragleap_physical.observation import Observation
 
 
@@ -15,9 +16,6 @@ def test_scores_match_real_replay(scenario):
             for sample in samples:
                 assert replay.advance(sample.t_s, 1)
                 obs = Observation.from_raw(replay.observe_raw(), org_id="benchmark", observation_id=f"row-{sample.t_s}")
-                assert obs.simulated and obs.trust == "untrusted" and not obs.dropped and not obs.truncated
-                sensors = {s.id: s.value for s in obs.sensors}
-                assert set(sensors) == {"vibration", "load", "data_age_s"}
-                assert sensors["data_age_s"] == 0.0
-                yield Sample(int(obs.sim_time_s), sensors["vibration"], sensors["load"])
+                vibration, load = replay_values(obs)
+                yield Sample(int(obs.sim_time_s), vibration, load)
         assert list(scores(replay_samples(), trend=trend)) == list(scores(samples, trend=trend))
